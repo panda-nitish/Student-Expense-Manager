@@ -1,0 +1,52 @@
+@echo off
+REM -------------------------------------------------------------
+REM Build & run script for Student‑Finance‑Tracker
+REM -------------------------------------------------------------
+REM It expects `java` (JDK 17+) and `mvn` to be on the PATH.
+REM If they are missing you will see an error and the script will stop.
+
+REM ---- Check Java ------------------------------------------------
+java -version >nul 2>&1
+if errorlevel 1 (
+    echo [ERROR] Java not found on PATH. Install JDK 17 first.
+    pause
+    exit /b 1
+)
+
+REM ---- Check Maven ------------------------------------------------
+mvn -version >nul 2>&1
+if errorlevel 1 (
+    echo [ERROR] Maven not found on PATH. Install Maven first.
+    pause
+    exit /b 1
+)
+
+REM ---- Build the project -----------------------------------------
+echo --------------------------------------------------------------
+echo Building the project with Maven...
+mvn clean package
+if errorlevel 1 (
+    echo [ERROR] Maven build failed. Check the output above.
+    pause
+    exit /b 1
+)
+
+REM ---- Run the jar ------------------------------------------------
+set JAR=target\student-expense-tracker-1.0.0.jar
+if not exist %JAR% (
+    echo [ERROR] JAR not found: %JAR%
+    pause
+    exit /b 1
+)
+
+echo --------------------------------------------------------------
+echo Starting the application...
+java -jar %JAR%
+if errorlevel 1 (
+    echo [ERROR] Failed to start the application.
+) else (
+    echo --------------------------------------------------------------
+    echo Application exited normally.
+)
+
+pause
